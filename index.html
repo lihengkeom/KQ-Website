@@ -34,14 +34,12 @@
   
 </header>
 
-<section class="pic">
+<section class="pic" id="home">
   <div class="hero-bg" aria-label="រូបភាពផ្លាស់ប្តូរ">
     <img class="hero-bg-slide active" src="PIC/01.webp" alt="ផលិតផលកសិកម្ម">
     <img class="hero-bg-slide" src="PIC/02.webp" alt="ផលិតផលកសិកម្ម">
     <img class="hero-bg-slide" src="PIC/03.webp" alt="ក្រុមហ៊ុន Kangqiao">
   </div>
-</section>
-<section class="hero" id="home">
   <div class="hero-inner">
     <div>
       <span class="eyebrow">🌾 ជីនិងថ្នាំកសិកម្ម ១០០% ត្រូវបានទទួលស្គាល់</span>
@@ -138,7 +136,9 @@
       </div>
     </div>
     <div class="about-art">
-      <img src="logo/picrice.webp" alt="">
+      <img class="about-art-slide active" src="logo/picrice.webp" alt="ដំណាំស្រូវ">
+      <img class="about-art-slide" src="logo/frog.webp" alt="ផលិតផលកសិកម្ម">
+      <img class="about-art-slide" src="logo/KQlogo.webp" alt="ក្រុមហ៊ុន Kangqiao">
     </div>
   </div>
 </section>
@@ -275,6 +275,18 @@
       });
       heroBgSlideIndex = (heroBgSlideIndex + 1) % heroBgSlides.length;
     }, 3000);
+  }
+
+  // ---------- About image slideshow ----------
+  const aboutSlides = Array.from(document.querySelectorAll('.about-art-slide'));
+  let aboutSlideIndex = 0;
+  if (aboutSlides.length > 1) {
+    setInterval(() => {
+      aboutSlides.forEach((slide, index) => {
+        slide.classList.toggle('active', index === aboutSlideIndex);
+      });
+      aboutSlideIndex = (aboutSlideIndex + 1) % aboutSlides.length;
+    }, 3500);
   }
 
   // ---------- Contact form (demo) ----------
